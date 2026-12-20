@@ -235,6 +235,8 @@ body.done #topbar{opacity:0}
 #replay{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 10px);display:none}
 body.done #replay{display:grid}
 
+#logos{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:95;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;--lg:clamp(50px,7vmin,70px)}
+#logos img{height:var(--lg);width:auto;display:block;background:#fff;padding:calc(var(--lg)*.08);border-radius:calc(var(--lg)*.16);border:1px solid rgba(255,215,110,.7);box-shadow:0 4px 14px rgba(0,0,0,.55)}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-10px);z-index:50;padding:7px 16px;border-radius:999px;background:rgba(120,15,30,.92);border:1px solid #ffcf6b;font-family:"Cinzel",serif;font-size:14px;color:#fff3cf;opacity:0;pointer-events:none;transition:.35s;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -267,6 +269,7 @@ body.done #replay{display:grid}
 <button class="iconbtn" id="replay" aria-label="Volver a ver la felicitación">✨</button>
 <button id="skipBtn">Saltar intro ⏭</button>
 <div id="toast"></div>
+<div id="logos"><img src="assets/logos/instituto-goya.webp" alt="Instituto Goya Zaragoza"><img src="assets/logos/asociacion-innovacion-patrimonio.webp" alt="Asociación Innovación y Patrimonio IES Goya"></div>
 
 <div id="banner"><div class="l1 gold">Feliz Navidad</div><div class="l2">IES GOYA · PRÓSPERO 2027</div></div>
 
@@ -428,6 +431,7 @@ function doLayout() {
   layout = {L, T, w, h, s};
   Object.assign(stage.style, {left: L + 'px', top: T + 'px', width: w + 'px', height: h + 'px'});
   stage.style.setProperty('--u', (w / 100) + 'px');
+  const dk = document.getElementById('dock'); if (dk) document.getElementById('logos').style.bottom = (dk.offsetHeight + 8) + 'px';
   if (zoomed && current != null) zoomTo(current, true);
 }
 addEventListener('resize', doLayout);
